@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How do we measure development? — IGCSE Geography</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB; --blue-light: #EFF6FF; --blue-mid: #BFDBFE;
+    --green: #16A34A; --green-light: #F0FDF4; --green-mid: #BBF7D0;
+    --amber: #D97706; --amber-light: #FFFBEB; --amber-mid: #FDE68A;
+    --red: #DC2626; --red-light: #FEF2F2; --red-mid: #FECACA;
+    --purple: #7C3AED; --purple-light: #F5F3FF; --purple-mid: #DDD6FE;
+    --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB; --gray-400: #9CA3AF; --gray-500: #6B7280;
+    --gray-600: #4B5563; --gray-700: #374151; --gray-800: #1F2937;
+    --gray-900: #111827;
+    --radius: 10px; --radius-lg: 14px; --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --font: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: #F8F9FB;
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    background: var(--gray-900);
+    color: #fff;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 3px solid var(--blue);
+  }
+  .page-header .subject { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 6px; }
+  .page-header h1 { font-size: 26px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+  .page-header .meta { font-size: 13px; color: #9CA3AF; display: flex; gap: 16px; flex-wrap: wrap; }
+  .page-header .meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── Layout ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── Activity sections ── */
+  .activity { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); margin-bottom: 2rem; overflow: hidden; box-shadow: var(--shadow); }
+  .activity-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 12px; }
+  .step-badge { background: var(--blue); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 20px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+  .activity-header-text h2 { font-size: 17px; font-weight: 600; color: var(--gray-900); }
+  .activity-header-text p { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+  .activity-body { padding: 1.5rem; }
+
+  /* ── Video card ── */
+  .video-card { display: flex; align-items: center; gap: 14px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1rem 1.25rem; }
+  .yt-icon { width: 38px; height: 38px; background: #FF0000; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .yt-icon svg { width: 18px; height: 18px; fill: #fff; }
+  .video-card-text { flex: 1; }
+  .video-card-text strong { font-size: 14px; font-weight: 600; color: var(--gray-900); display: block; }
+  .video-card-text span { font-size: 12px; color: var(--gray-500); }
+  .watch-btn { background: var(--blue); color: #fff; font-family: var(--font); font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: var(--radius-sm); border: none; cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-block; }
+  .watch-btn:hover { background: #1D4ED8; }
+
+  /* ── Instructions ── */
+  .instr { background: var(--blue-light); border-left: 3px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 14px; color: var(--gray-700); line-height: 1.6; }
+
+  /* ── Sort row ── */
+  .sort-row { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .sort-row label { font-size: 13px; color: var(--gray-500); }
+  .sort-row select { font-size: 13px; padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--gray-300); background: #fff; color: var(--gray-800); cursor: pointer; font-family: var(--font); }
+
+  /* ── Progress ── */
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .progress-label { font-size: 13px; color: var(--gray-500); white-space: nowrap; }
+  .progress-track { flex: 1; height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 3px; transition: width 0.3s; }
+  .reset-link { font-size: 12px; color: var(--gray-400); background: none; border: none; cursor: pointer; text-decoration: underline; font-family: var(--font); padding: 0; }
+
+  /* ── Pool ── */
+  .pool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 0.875rem; background: var(--gray-50); border: 1.5px dashed var(--gray-300); border-radius: var(--radius); margin-bottom: 1.25rem; }
+  .pool-hint { font-size: 12px; color: var(--gray-400); width: 100%; }
+
+  /* ── Chips ── */
+  .chip { background: #fff; border: 1px solid var(--gray-300); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--gray-700); cursor: grab; user-select: none; font-family: var(--font); transition: transform 0.1s, box-shadow 0.1s; box-shadow: var(--shadow); }
+  .chip:active { cursor: grabbing; }
+  .chip.dragging { opacity: 0.35; }
+  .placed-chip { border-radius: 20px; padding: 5px 13px; font-size: 12px; font-family: var(--font); cursor: pointer; border: 1px solid transparent; font-weight: 500; }
+  .placed-chip:hover { opacity: 0.8; }
+  .chip-correct { background: var(--green-light) !important; border-color: var(--green) !important; color: #14532D !important; }
+  .chip-wrong { background: var(--red-light) !important; border-color: var(--red) !important; color: #7F1D1D !important; }
+
+  /* ── Category columns ── */
+  .cats-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-bottom: 1.25rem; }
+  .cat-col { background: #fff; border: 1.5px solid var(--gray-200); border-radius: var(--radius); padding: 1rem; min-height: 140px; transition: border-color 0.15s, background 0.15s; }
+  .cat-col.drag-over { border-color: var(--blue); background: var(--blue-light); }
+  .cat-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+  .cat-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .cat-desc { font-size: 11px; color: var(--gray-400); margin-bottom: 10px; }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+
+  /* ── Feedback ── */
+  .feedback { border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 14px; margin-bottom: 1rem; display: none; line-height: 1.6; }
+  .feedback.show { display: block; }
+  .feedback.success { background: var(--green-light); border: 1px solid var(--green-mid); color: #14532D; }
+  .feedback.partial { background: var(--amber-light); border: 1px solid var(--amber-mid); color: #78350F; }
+
+  /* ── Check button ── */
+  .check-btn { display: block; width: 100%; padding: 11px; background: #fff; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font); color: var(--gray-700); cursor: pointer; font-weight: 500; transition: background 0.15s; }
+  .check-btn:hover { background: var(--gray-50); }
+  .check-btn:active { transform: scale(0.99); }
+
+  /* ── Data table ── */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--gray-200); border-radius: var(--radius); margin-bottom: 1.25rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-500); background: var(--gray-50); border-bottom: 1px solid var(--gray-200); }
+  thead th:not(:first-child) { text-align: right; }
+  tbody td { padding: 10px 12px; border-bottom: 1px solid var(--gray-100); color: var(--gray-800); }
+  tbody td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--gray-50); }
+  .country-name { font-weight: 600; font-size: 13px; }
+  .dev-badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 600; margin-top: 3px; }
+  .dev-high { background: var(--green-light); color: #14532D; border: 1px solid var(--green-mid); }
+  .dev-upper { background: var(--blue-light); color: #1E3A5F; border: 1px solid var(--blue-mid); }
+  .dev-lower { background: var(--amber-light); color: #78350F; border: 1px solid var(--amber-mid); }
+  .dev-low { background: var(--red-light); color: #7F1D1D; border: 1px solid var(--red-mid); }
+
+  /* ── Reveal button ── */
+  .reveal-btn { display: block; width: 100%; padding: 11px; background: var(--purple-light); border: 1px solid var(--purple-mid); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font); color: var(--purple); cursor: pointer; font-weight: 500; margin-bottom: 1.5rem; transition: background 0.15s; }
+  .reveal-btn:hover { background: var(--purple-mid); }
+  .reveal-btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* ── Chart ── */
+  .chart-section { margin-bottom: 1.5rem; }
+  .chart-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-400); margin-bottom: 0.75rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--gray-500); }
+  .legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .chart-wrap { position: relative; width: 100%; height: 280px; }
+
+  /* ── Question blocks ── */
+  .q-block { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; background: #fff; }
+  .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .q-num { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .q-title { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .q-body { font-size: 13px; color: var(--gray-600); line-height: 1.7; padding-left: 34px; }
+  .q-meta { font-size: 11px; color: var(--gray-400); margin-top: 6px; padding-left: 34px; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 1.5rem 0; }
+
+  /* ── Gapminder ── */
+  .gm-intro { font-size: 13px; color: var(--gray-600); line-height: 1.7; margin-bottom: 1rem; }
+  .gm-link { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--purple); background: var(--purple-light); border: 1px solid var(--purple-mid); border-radius: var(--radius-sm); padding: 8px 16px; text-decoration: none; margin-bottom: 1.25rem; }
+  .gm-link:hover { background: var(--purple-mid); }
+  .gm-steps { list-style: none; margin-bottom: 1.25rem; }
+  .gm-steps li { display: flex; gap: 10px; padding: 6px 0; font-size: 13px; color: var(--gray-700); line-height: 1.6; border-bottom: 1px solid var(--gray-100); }
+  .gm-steps li:last-child { border-bottom: none; }
+  .gm-num { width: 22px; height: 22px; border-radius: 50%; background: var(--purple); color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .ext-q { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 0.875rem 1rem; font-size: 13px; color: var(--gray-700); line-height: 1.7; }
+  .ext-q strong { color: var(--gray-900); }
+
+  /* ── Book task callout ── */
+  .book-callout { background: var(--amber-light); border: 1px solid var(--amber-mid); border-radius: var(--radius-sm); padding: 0.75rem 1rem; font-size: 13px; color: #78350F; margin-bottom: 1.25rem; line-height: 1.6; }
+
+  /* ── Footer ── */
+  footer { text-align: center; font-size: 12px; color: var(--gray-400); padding: 2rem 1rem; }
+
+  @media (max-width: 600px) {
+    .cats-grid { grid-template-columns: 1fr; }
+    .page-header h1 { font-size: 20px; }
+    .activity-body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="subject">Pearson IGCSE Geography — Topic 9: Development and human welfare</div>
+  <h1>How do we measure development?</h1>
+  <div class="meta">
+    <span>⏱ 75 minutes</span>
+    <span>📓 Exercise book required</span>
+    <span>💻 MacBook required</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ══ STEP 1: VIDEO ══ -->
+  <div class="activity">
+    <div class="activity-header">
+      <span class="step-badge">Step 1</span>
+      <div class="activity-header-text">
+        <h2>Watch — 10 minutes</h2>
+        <p>Before anything else, watch this short video clip.</p>
+      </div>
+    </div>
+    <div class="activity-body">
+      <div class="video-card">
+        <div class="yt-icon">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        </div>
+        <div class="video-card-text">
+          <strong>200 Countries, 200 Years, 4 Minutes</strong>
+          <span>Hans Rosling — BBC Four</span>
+        </div>
+        <a href="https://www.youtube.com/watch?v=jbkSRLYSojo" target="_blank" class="watch-btn">Watch ↗</a>
+      </div>
+      <p style="font-size:13px;color:#6B7280;margin-top:1rem;">As you watch, think about: what is being measured? Why do some countries move faster than others?</p>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: SORTING ══ -->
+  <div class="activity">
+    <div class="activity-header">
+      <span class="step-badge">Step 2</span>
+      <div class="activity-header-text">
+        <h2>Indicator sorting activity — 15 minutes</h2>
+        <p>Drag each indicator into the correct category, then check your answers.</p>
+      </div>
+    </div>
+    <div class="activity-body">
+      <div class="instr">
+        Drag each indicator into the correct column — <strong>economic</strong> or <strong>social</strong>. Click any placed indicator to return it to the pool. Press <strong>Check my answers</strong> when you're ready.
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-label" id="prog-label">0 of 10 placed</span>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        <button class="reset-link" onclick="resetAll()">Reset</button>
+      </div>
+
+      <div class="pool" id="pool" ondragover="event.preventDefault()" ondrop="dropToPool(event)">
+        <span class="pool-hint">Indicators — drag from here</span>
+      </div>
+
+      <div class="cats-grid">
+        <div class="cat-col" id="cat-economic" ondragover="catDragOver(event)" ondragleave="catDragLeave(event)" ondrop="dropToCategory(event,'economic')">
+          <div class="cat-title"><div class="cat-dot" style="background:#2563EB"></div><span style="color:#1E3A5F">Economic indicators</span></div>
+          <div class="cat-desc">Measure a country's wealth, income or trade</div>
+          <div class="cat-chips" id="chips-economic"></div>
+        </div>
+        <div class="cat-col" id="cat-social" ondragover="catDragOver(event)" ondragleave="catDragLeave(event)" ondrop="dropToCategory(event,'social')">
+          <div class="cat-title"><div class="cat-dot" style="background:#16A34A"></div><span style="color:#14532D">Social indicators</span></div>
+          <div class="cat-desc">Measure people's quality of life and wellbeing</div>
+          <div class="cat-chips" id="chips-social"></div>
+        </div>
+      </div>
+
+      <div class="feedback" id="sort-feedback"></div>
+      <button class="check-btn" onclick="checkAnswers()">✓ Check my answers</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: WRITTEN TASK 1 ══ -->
+  <div class="activity">
+    <div class="activity-header">
+      <span class="step-badge">Step 3</span>
+      <div class="activity-header-text">
+        <h2>Written task — 15 minutes</h2>
+        <p>In your exercise book.</p>
+      </div>
+    </div>
+    <div class="activity-body">
+      <div class="book-callout">
+        📓 Write today's title and date as your heading: <strong>How do we measure development?</strong>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">1</div><div class="q-title">Economic vs social indicators</div></div>
+        <div class="q-body">In your own words, explain the difference between an <strong>economic indicator</strong> and a <strong>social indicator</strong> of development. Give one example of each.</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">2</div><div class="q-title">Limitations</div></div>
+        <div class="q-body">Choose <strong>two indicators</strong> from the sorting activity. For each one, write a sentence explaining one limitation — what does it fail to tell us about a country's real level of development?</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">3</div><div class="q-title">Why use a combination?</div></div>
+        <div class="q-body">Geographers often argue that you cannot measure development with a single indicator. Using examples from the sorting activity, explain why a <strong>combination</strong> of indicators gives a more accurate picture.</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 4: DATA ANALYSIS ══ -->
+  <div class="activity">
+    <div class="activity-header">
+      <span class="step-badge">Step 4</span>
+      <div class="activity-header-text">
+        <h2>Data analysis task — 20 minutes</h2>
+        <p>Study the data table, then answer questions in your exercise book.</p>
+      </div>
+    </div>
+    <div class="activity-body">
+      <div class="instr">
+        The table below shows development data for nine countries. No income classifications are shown — you need to work those out yourself. You can sort the table by any column.
+      </div>
+
+      <div class="sort-row">
+        <label for="data-sort">Sort by:</label>
+        <select id="data-sort" onchange="sortTable(this.value)">
+          <option value="default">Default order</option>
+          <option value="gdp">GDP per capita</option>
+          <option value="life">Life expectancy</option>
+          <option value="literacy">Adult literacy rate</option>
+          <option value="infant">Infant mortality rate</option>
+          <option value="doctors">Doctors per 1,000</option>
+        </select>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th style="text-align:right">GDP per capita (US$)</th>
+              <th style="text-align:right">Life expectancy (yrs)</th>
+              <th style="text-align:right">Adult literacy (%)</th>
+              <th style="text-align:right">Infant mortality (per 1,000)</th>
+              <th style="text-align:right">Doctors per 1,000</th>
+            </tr>
+          </thead>
+          <tbody id="data-tbody"></tbody>
+        </table>
+      </div>
+
+      <button class="reveal-btn" id="reveal-btn" onclick="revealClassifications()">
+        👁 Reveal income classifications — only after completing Question 1 below
+      </button>
+
+      <div class="chart-section">
+        <div class="chart-label">Chart — GDP per capita vs life expectancy</div>
+        <div class="legend" id="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#9CA3AF"></span>Unclassified (reveal to colour-code)</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="scatterChart" role="img" aria-label="Scatter chart showing GDP per capita on the x-axis and life expectancy on the y-axis for nine countries.">Countries plotted: Norway highest GDP and life expectancy; Niger lowest on both.</canvas>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="book-callout">📓 Answer these questions in your exercise book, continuing from Step 3.</div>
+
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">1</div><div class="q-title">Classify the countries</div></div>
+        <div class="q-body">Using the data, sort the nine countries into four groups in your book: <em>high income</em>, <em>upper-middle income</em>, <em>lower-middle income</em>, and <em>low income</em>. Explain which indicators you found most useful for making your decisions, and which were least reliable. Then press the reveal button above to check.</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">2</div><div class="q-title">Describe the pattern</div></div>
+        <div class="q-body">Describe the relationship between GDP per capita and life expectancy shown in the data. Refer to at least three countries and use specific figures in your answer.</div>
+        <div class="q-meta">3 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">3</div><div class="q-title">Identify an anomaly</div></div>
+        <div class="q-body">Saudi Arabia has a very high GDP per capita but a relatively low adult literacy rate compared to other wealthy countries. Suggest one reason why GDP per capita alone does not give a complete picture of a country's development.</div>
+        <div class="q-meta">3 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">4</div><div class="q-title">Compare two countries</div></div>
+        <div class="q-body">Choose two countries from different income groups. Write a paragraph comparing their levels of development using at least three different indicators. Use the connective <em>"however"</em> or <em>"in contrast"</em> at least once.</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+      <div class="q-block">
+        <div class="q-header"><div class="q-num">5</div><div class="q-title">Evaluate</div></div>
+        <div class="q-body">"Economic indicators are more useful than social indicators for measuring development." Do you agree? Use evidence from the data table to support your answer.</div>
+        <div class="q-meta">4 marks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 5: GAPMINDER EXTENSION ══ -->
+  <div class="activity">
+    <div class="activity-header">
+      <span class="step-badge">Extension</span>
+      <div class="activity-header-text">
+        <h2>Gapminder exploration — if you finish early</h2>
+        <p>Use the same tool Hans Rosling used in the video.</p>
+      </div>
+    </div>
+    <div class="activity-body">
+      <p class="gm-intro">Gapminder lets you plot any two development indicators against each other for every country in the world — and watch how the patterns change over time. Follow the steps below rather than just exploring freely.</p>
+      <a class="gm-link" href="https://www.gapminder.org/tools/" target="_blank">Open Gapminder Tools ↗</a>
+      <ul class="gm-steps">
+        <li><div class="gm-num">1</div><span>Set the <strong>x-axis</strong> to <em>Income per person (GDP per capita)</em> and the <strong>y-axis</strong> to <em>Life expectancy</em>. Press play. What happens over time?</span></li>
+        <li><div class="gm-num">2</div><span>Change the y-axis to <em>Child mortality</em>. How does the relationship change compared to life expectancy?</span></li>
+        <li><div class="gm-num">3</div><span>Find all nine countries from the data table on the chart. Do they sit where you expected?</span></li>
+      </ul>
+      <div class="ext-q">
+        <strong>Write in your book:</strong> Choose one pattern you noticed on Gapminder that surprised you. Describe the pattern and suggest one geographical reason that might explain it.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Pearson IGCSE Geography — Topic 9: Development and human welfare</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+
+/* ════ SORTING ACTIVITY ════ */
+const sortIndicators = [
+  { id: 'gdp',        label: 'GDP per capita',             category: 'economic' },
+  { id: 'gni',        label: 'GNI per capita',             category: 'economic' },
+  { id: 'exports',    label: 'Value of exports',           category: 'economic' },
+  { id: 'employment', label: 'Employment rate',            category: 'economic' },
+  { id: 'fdi',        label: 'Foreign direct investment',  category: 'economic' },
+  { id: 'life',       label: 'Life expectancy',            category: 'social'   },
+  { id: 'literacy',   label: 'Adult literacy rate',        category: 'social'   },
+  { id: 'infant',     label: 'Infant mortality rate',      category: 'social'   },
+  { id: 'water',      label: 'Access to clean water',      category: 'social'   },
+  { id: 'doctors',    label: 'Doctors per 1,000 people',   category: 'social'   },
+];
+
+const catColors = {
+  economic: { bg: '#EFF6FF', border: '#2563EB', text: '#1E3A5F' },
+  social:   { bg: '#F0FDF4', border: '#16A34A', text: '#14532D' },
+};
+
+let placements = {};
+let dragId = null;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildPool() {
+  const pool = document.getElementById('pool');
+  const hint = pool.querySelector('.pool-hint');
+  pool.innerHTML = '';
+  pool.appendChild(hint);
+  shuffle([...sortIndicators]).forEach(ind => {
+    if (!placements[ind.id]) pool.appendChild(makeChip(ind));
+  });
+}
+
+function makeChip(ind) {
+  const el = document.createElement('div');
+  el.className = 'chip';
+  el.id = 'chip-' + ind.id;
+  el.draggable = true;
+  el.textContent = ind.label;
+  el.dataset.id = ind.id;
+  el.addEventListener('dragstart', () => { dragId = ind.id; setTimeout(() => el.classList.add('dragging'), 0); });
+  el.addEventListener('dragend', () => el.classList.remove('dragging'));
+  return el;
+}
+
+function makePlacedChip(ind, cat) {
+  const c = catColors[cat];
+  const el = document.createElement('div');
+  el.className = 'placed-chip';
+  el.id = 'placed-' + ind.id;
+  el.style.cssText = `background:${c.bg};border-color:${c.border};color:${c.text};`;
+  el.textContent = ind.label;
+  el.title = 'Click to return to pool';
+  el.draggable = true;
+  el.addEventListener('dragstart', () => { dragId = ind.id; });
+  el.onclick = () => returnToPool(ind.id);
+  return el;
+}
+
+function dropToCategory(e, cat) {
+  e.preventDefault();
+  if (!dragId) return;
+  const ind = sortIndicators.find(i => i.id === dragId);
+  if (!ind) return;
+  if (placements[dragId]) document.getElementById('placed-' + dragId)?.remove();
+  else document.getElementById('chip-' + dragId)?.remove();
+  placements[dragId] = cat;
+  document.getElementById('chips-' + cat).appendChild(makePlacedChip(ind, cat));
+  dragId = null;
+  clearSortFeedback();
+  updateProgress();
+  document.getElementById('cat-' + cat).classList.remove('drag-over');
+}
+
+function dropToPool(e) {
+  e.preventDefault();
+  if (!dragId) return;
+  returnToPool(dragId);
+  dragId = null;
+}
+
+function returnToPool(id) {
+  document.getElementById('placed-' + id)?.remove();
+  delete placements[id];
+  const ind = sortIndicators.find(i => i.id === id);
+  document.getElementById('pool').appendChild(makeChip(ind));
+  clearSortFeedback();
+  updateProgress();
+}
+
+function catDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function catDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+document.querySelectorAll('.cat-col').forEach(col => {
+  col.addEventListener('drop', () => col.classList.remove('drag-over'));
+});
+
+function updateProgress() {
+  const n = Object.keys(placements).length;
+  document.getElementById('prog-label').textContent = n + ' of 10 placed';
+  document.getElementById('prog-fill').style.width = (n / 10 * 100) + '%';
+}
+
+function clearSortFeedback() {
+  const fb = document.getElementById('sort-feedback');
+  fb.className = 'feedback';
+  document.querySelectorAll('.placed-chip').forEach(c => c.classList.remove('chip-correct', 'chip-wrong'));
+}
+
+function checkAnswers() {
+  const total = Object.keys(placements).length;
+  if (total === 0) { showSortFeedback('partial', 'Drag at least one indicator into a category first.'); return; }
+  let correct = 0;
+  Object.entries(placements).forEach(([id, cat]) => {
+    const ind = sortIndicators.find(i => i.id === id);
+    const chip = document.getElementById('placed-' + id);
+    if (!chip) return;
+    if (ind.category === cat) { correct++; chip.classList.add('chip-correct'); chip.classList.remove('chip-wrong'); }
+    else { chip.classList.add('chip-wrong'); chip.classList.remove('chip-correct'); }
+  });
+  if (total < 10) showSortFeedback('partial', correct + ' of ' + total + ' placed indicators correct. ' + (10 - total) + ' still to place — incorrect ones are highlighted in red.');
+  else if (correct === 10) showSortFeedback('success', '✓ All 10 correct! Move on to the written task in Step 3.');
+  else showSortFeedback('partial', correct + ' of 10 correct. Incorrect ones shown in red — try moving them to the other category.');
+}
+
+function showSortFeedback(type, msg) {
+  const fb = document.getElementById('sort-feedback');
+  fb.className = 'feedback show ' + type;
+  fb.textContent = msg;
+}
+
+function resetAll() {
+  placements = {};
+  ['economic','social'].forEach(cat => { document.getElementById('chips-' + cat).innerHTML = ''; });
+  buildPool();
+  clearSortFeedback();
+  updateProgress();
+}
+
+buildPool();
+
+
+/* ════ DATA TABLE ════ */
+const countries = [
+  { name: 'Norway',       group: 'high',  gdp: 101200, life: 83, literacy: 99, infant: 2,  doctors: 5.2  },
+  { name: 'Saudi Arabia', group: 'high',  gdp: 54900,  life: 77, literacy: 97, infant: 6,  doctors: 2.6  },
+  { name: 'China',        group: 'upper', gdp: 13700,  life: 78, literacy: 97, infant: 5,  doctors: 2.4  },
+  { name: 'Brazil',       group: 'upper', gdp: 10300,  life: 76, literacy: 94, infant: 13, doctors: 2.3  },
+  { name: 'India',        group: 'lower', gdp: 2700,   life: 70, literacy: 76, infant: 26, doctors: 0.7  },
+  { name: 'Bangladesh',   group: 'lower', gdp: 2700,   life: 74, literacy: 74, infant: 24, doctors: 0.6  },
+  { name: 'Kenya',        group: 'lower', gdp: 2100,   life: 67, literacy: 82, infant: 31, doctors: 0.2  },
+  { name: 'Ethiopia',     group: 'low',   gdp: 1000,   life: 67, literacy: 51, infant: 37, doctors: 0.1  },
+  { name: 'Niger',        group: 'low',   gdp: 590,    life: 62, literacy: 37, infant: 47, doctors: 0.04 },
+];
+
+const badgeLabel = { high: 'High income', upper: 'Upper-middle income', lower: 'Lower-middle income', low: 'Low income' };
+const badgeClass = { high: 'dev-high', upper: 'dev-upper', lower: 'dev-lower', low: 'dev-low' };
+const chartColorRevealed = { high: '#2563EB', upper: '#16A34A', lower: '#D97706', low: '#DC2626' };
+
+let revealed = false;
+let currentSort = 'default';
+let chartInstance = null;
+
+function getSorted(key) {
+  if (key === 'default') return [...countries];
+  return [...countries].sort((a, b) => key === 'infant' ? a[key] - b[key] : b[key] - a[key]);
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('data-tbody');
+  tbody.innerHTML = '';
+  data.forEach(c => {
+    const tr = document.createElement('tr');
+    const nameCell = revealed
+      ? `<td><div class="country-name">${c.name}</div><span class="dev-badge ${badgeClass[c.group]}">${badgeLabel[c.group]}</span></td>`
+      : `<td><div class="country-name">${c.name}</div></td>`;
+    tr.innerHTML = `${nameCell}
+      <td>${c.gdp.toLocaleString()}</td>
+      <td>${c.life}</td>
+      <td>${c.literacy}</td>
+      <td>${c.infant}</td>
+      <td>${c.doctors}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function sortTable(key) {
+  currentSort = key;
+  renderTable(getSorted(key));
+}
+
+function buildChart(colored) {
+  if (chartInstance) { chartInstance.destroy(); }
+  const datasets = countries.map(c => ({
+    label: c.name,
+    data: [{ x: c.gdp, y: c.life }],
+    backgroundColor: colored ? chartColorRevealed[c.group] : '#9CA3AF',
+    pointRadius: 7,
+    pointHoverRadius: 10,
+  }));
+  chartInstance = new Chart(document.getElementById('scatterChart'), {
+    type: 'scatter',
+    data: { datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: $${ctx.parsed.x.toLocaleString()} GDP, ${ctx.parsed.y} yrs life expectancy` } }
+      },
+      scales: {
+        x: { title: { display: true, text: 'GDP per capita (US$)', font: { size: 12 } }, ticks: { callback: v => '$' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v) } },
+        y: { title: { display: true, text: 'Life expectancy (years)', font: { size: 12 } }, min: 55, max: 90 }
+      }
+    }
+  });
+}
+
+function revealClassifications() {
+  revealed = true;
+  renderTable(getSorted(currentSort));
+  buildChart(true);
+  document.getElementById('chart-legend').innerHTML = `
+    <span class="legend-item"><span class="legend-swatch" style="background:#2563EB"></span>High income</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#16A34A"></span>Upper-middle income</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#D97706"></span>Lower-middle income</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#DC2626"></span>Low income</span>`;
+  const btn = document.getElementById('reveal-btn');
+  btn.textContent = '✓ Classifications revealed';
+  btn.disabled = true;
+}
+
+renderTable(countries);
+buildChart(false);
+
+</script>
+</body>
+</html>
